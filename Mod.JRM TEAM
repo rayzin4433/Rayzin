@@ -1,0 +1,177 @@
+--[[
+    ⚡ JRM TEAM ⚡
+    Script v11: Super Multiplicador de Velocidade (+120x)
+    Versão do Roblox Suportada: 2.724.735
+--]]
+
+local LP = game.Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+
+-- Interface Direta
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "JRM_TEAM_V11"
+ScreenGui.Parent = LP:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 200, 0, 260)
+MainFrame.Active = true
+MainFrame.Draggable = true
+Instance.new("UICorner", MainFrame)
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"; Title.Parent = MainFrame; Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(0.8, 0, 0, 40); Title.Font = Enum.Font.GothamBold
+Title.Text = "⚡ JRM TEAM ⚡"; Title.TextColor3 = Color3.fromRGB(255, 215, 0); Title.TextSize = 16
+
+local CloseButton = Instance.new("TextButton")
+CloseButton.Name = "CloseButton"; CloseButton.Parent = MainFrame; CloseButton.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+CloseButton.Position = UDim2.new(0.82, 0, 0.05, 0); CloseButton.Size = UDim2.new(0, 25, 0, 25)
+CloseButton.Font = Enum.Font.GothamBold; CloseButton.Text = "-"; CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+local UICornerClose = Instance.new("UICorner", CloseButton); UICornerClose.CornerRadius = UDim.new(1, 0)
+
+local FlyButton = Instance.new("TextButton")
+FlyButton.Name = "FlyButton"; FlyButton.Parent = MainFrame; FlyButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+FlyButton.Position = UDim2.new(0.1, 0, 0.22, 0); FlyButton.Size = UDim2.new(0.8, 0, 0, 35)
+FlyButton.Font = Enum.Font.Gotham; FlyButton.Text = "Voar: DESATIVADO"; FlyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", FlyButton)
+
+local SpeedLabel = Instance.new("TextLabel")
+SpeedLabel.Name = "SpeedLabel"; SpeedLabel.Parent = MainFrame; SpeedLabel.BackgroundTransparency = 1
+SpeedLabel.Position = UDim2.new(0.1, 0, 0.40, 0); SpeedLabel.Size = UDim2.new(0.8, 0, 0, 20)
+SpeedLabel.Font = Enum.Font.Gotham; SpeedLabel.Text = "Velocidade do Voo:"; SpeedLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+
+local SpeedInput = Instance.new("TextBox")
+SpeedInput.Name = "SpeedInput"; SpeedInput.Parent = MainFrame; SpeedInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+SpeedInput.Position = UDim2.new(0.1, 0, 0.50, 0); SpeedInput.Size = UDim2.new(0.8, 0, 0, 30)
+SpeedInput.Font = Enum.Font.Gotham; SpeedInput.Text = "40"; SpeedInput.TextColor3 = Color3.fromRGB(0, 255, 0)
+Instance.new("UICorner", SpeedInput)
+
+local SpeedButton = Instance.new("TextButton")
+SpeedButton.Name = "SpeedButton"; SpeedButton.Parent = MainFrame; SpeedButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+SpeedButton.Position = UDim2.new(0.1, 0, 0.72, 0); SpeedButton.Size = UDim2.new(0.8, 0, 0, 35)
+SpeedButton.Font = Enum.Font.Gotham; SpeedButton.Text = "Velocidade 100x+"; SpeedButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+Instance.new("UICorner", SpeedButton)
+
+local MinimizeCircle = Instance.new("ImageButton")
+MinimizeCircle.Name = "MinimizeCircle"; MinimizeCircle.Parent = ScreenGui; MinimizeCircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeCircle.Position = UDim2.new(0.05, 0, 0.3, 0); MinimizeCircle.Size = UDim2.new(0, 60, 0, 60)
+MinimizeCircle.Image = "rbxassetid://134707641372658"; MinimizeCircle.Visible = false; MinimizeCircle.Active = true; MinimizeCircle.Draggable = true
+local UICornerCircle = Instance.new("UICorner", MinimizeCircle); UICornerCircle.CornerRadius = UDim.new(1, 0)
+
+-- Minimizar/Abrir
+CloseButton.MouseButton1Click:Connect(function() MainFrame.Visible = false; MinimizeCircle.Position = MainFrame.Position; MinimizeCircle.Visible = true end)
+MinimizeCircle.MouseButton1Click:Connect(function() MinimizeCircle.Visible = false; MainFrame.Position = MinimizeCircle.Position; MainFrame.Visible = true end)
+
+-- SUPER VELOCIDADE (MÉTODO ULTRA LOOP)
+local speedActive = false
+local speedConnection
+
+local function applySuperSpeed()
+    if speedConnection then speedConnection:Disconnect() end
+    speedConnection = RunService.Heartbeat:Connect(function()
+        if not speedActive then return end
+        pcall(function()
+            local char = LP.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                -- Define a velocidade em 2000 (Mais de 100x o padrão de fábrica do game)
+                hum.WalkSpeed = 2000 
+                
+                -- Quebra a trava de animação se o jogo tentar te frear
+                if hum.MoveDirection.Magnitude > 0 then
+                    char.HumanoidRootPart.CFrame = char.HumanoidRootPart.CFrame + (hum.MoveDirection * 1.5)
+                end
+            end
+        end)
+    end)
+end
+
+SpeedButton.MouseButton1Click:Connect(function()
+    speedActive = not speedActive
+    if speedActive then
+        SpeedButton.Text = "Super Vel: LIGADA"
+        SpeedButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        applySuperSpeed()
+    else
+        SpeedButton.Text = "Velocidade 100x+"
+        SpeedButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        if speedConnection then speedConnection:Disconnect() end
+        pcall(function() if LP.Character and LP.Character:FindFirstChildOfClass("Humanoid") then LP.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 16 end end)
+    end
+end)
+
+-- Voo Direcional Câmera
+local flying = false
+local flySpeed = 40
+local flyConnection
+local bv, bg
+
+SpeedInput.FocusLost:Connect(function()
+    local numericValue = tonumber(SpeedInput.Text)
+    if numericValue then flySpeed = numericValue else SpeedInput.Text = tostring(flySpeed) end
+end)
+
+function StartLookFly()
+    local character = LP.Character or LP.CharacterAdded:Wait()
+    local root = character:WaitForChild("HumanoidRootPart")
+    local humanoid = character:WaitForChild("Humanoid")
+    local camera = workspace.CurrentCamera
+    
+    bv = Instance.new("BodyVelocity")
+    bv.maxForce = Vector3.new(1e6, 1e6, 1e6); bv.Velocity = Vector3.new(0, 0, 0); bv.Parent = root
+    bg = Instance.new("BodyGyro")
+    bg.maxTorque = Vector3.new(1e6, 1e6, 1e6); bg.P = 1e4; bg.Parent = root
+
+    flyConnection = RunService.Heartbeat:Connect(function()
+        if not flying or not root or not humanoid then return end
+        bg.CFrame = camera.CFrame
+        local moveDirection = humanoid.MoveDirection
+        
+        if moveDirection.Magnitude > 0 then
+            local cameraLook = camera.CFrame.LookVector
+            local cameraRight = camera.CFrame.RightVector
+            local localForward = root.CFrame.LookVector:Dot(moveDirection)
+            local localRight = root.CFrame.RightVector:Dot(moveDirection)
+            local finalDirection = (cameraLook * localForward) + (cameraRight * localRight)
+            
+            if finalDirection.Magnitude > 0 then finalDirection = finalDirection.Unit end
+            bv.Velocity = finalDirection * flySpeed
+        else
+            bv.Velocity = Vector3.new(0, 0, 0)
+        end
+    end)
+end
+
+function StopLookFly()
+    if flyConnection then flyConnection:Disconnect() end
+    if bv then bv:Destroy() end
+    if bg then bg:Destroy() end
+    pcall(function() LP.Character.Humanoid.PlatformStand = false end)
+end
+
+FlyButton.MouseButton1Click:Connect(function()
+    flying = not flying
+    if flying then
+        FlyButton.Text = "Voar: ATIVADO"
+        FlyButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+        pcall(function() LP.Character.Humanoid.PlatformStand = true end)
+        StartLookFly()
+    else
+        FlyButton.Text = "Voar: DESATIVADO"
+        FlyButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        StopLookFly()
+    end
+end)
+
+LP.CharacterAdded:Connect(function()
+    if flying then
+        flying = false; FlyButton.Text = "Voar: DESATIVADO"; FlyButton.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        StopLookFly()
+    end
+end)
